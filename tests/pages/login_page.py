@@ -7,14 +7,13 @@ class LoginPage:
         self.page = page
 
         # Локаторы элементов
-        self.phone_input = "#phone" # поле телефона
-        self.password_input = "#password" # поле пароля
-        self.remember_checkbox = "#remember" # чекбокс запомни меня
-        self.submit_button = ".btn-submit" # войти
-        self.register_link = "a[href='register.html']" # Нет аккаунта? Регистрация
+        self.phone_input = "#phone"  # поле телефона
+        self.password_input = "#password"  # поле пароля
+        self.remember_checkbox = "#remember"  # чекбокс "Запомнить меня"
+        self.submit_button = ".btn-submit"  # кнопка "Войти"
+        self.register_link = "a[href='register.html']"  # ссылка на регистрацию
 
-
-    def open(self, base_url):
+    def open(self, base_url: str):
         """Открыть страницу входа"""
         self.page.goto(base_url + "/login.html")
 
@@ -22,35 +21,35 @@ class LoginPage:
         """
         Выполнить вход
 
-        :param phone: "8 (999) 123-45-67"
-        :param password: пароль
-        :param remember: (True/False)
+        Returns:
+            str: сообщение из alert (если появился), иначе None
         """
-        # Заполняем поле телефон
+        # Заполняем поля
         self.page.fill(self.phone_input, phone)
-
-        # Заполняем поле пароль
         self.page.fill(self.password_input, password)
 
-        # Если нужно запомнить пользователя, ставим галочку
         if remember:
             self.page.check(self.remember_checkbox)
 
-        # Нажимаем кнопку входа
+        # Переменная для сообщения
+        alert_message = []
+
+        # Обработчик alert
+        def handle_dialog(dialog):
+            alert_message.append(dialog.message)
+            dialog.accept()
+
+        # Регистрируем обработчик ДО нажатия кнопки
+        self.page.on("dialog", handle_dialog)
+
+        # Нажимаем кнопку
         self.page.click(self.submit_button)
 
-    def get_error_message(self) -> str:
-        """Получить текст Alert с ошибкой"""
-        error_message = []
-        def handle_dialog(dialog):
-            error_message.append(dialog.message)
-            dialog.accept()
-        self.page.on("dialog", handle_dialog)
-        self.page.wait_for_timeout(500)
+        # Ждем, чтобы alert появился и обработался
+        self.page.wait_for_timeout(2000)
+
+        # Удаляем обработчик
         self.page.remove_listener("dialog", handle_dialog)
 
-        return error_message [0] if error_message else None
-
-    def is_login_successful(self) -> bool:
-        """Проверить, что после входа перешли в личный кабинет"""
-        return "dashboard.html" in self.page.url
+        # Возвращаем сообщение
+        return alert_message[0] if alert_message else None
