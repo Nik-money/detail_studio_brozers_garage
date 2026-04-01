@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Brozers Garage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Brozers Garage</h1>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="login.html" class="active">Вход</a>
+                <a href="register.html">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <h2>Вход в личный кабинет</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="phone">Номер телефона *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль *</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="remember"> Запомнить меня
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Войти</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Нет аккаунта? <a href="register.html">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brozers Garage. Детейлинг студия.</p>
+        </div>
+    </footer>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            // Получаем пользователей из localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            // Ищем пользователя по телефону
+            const user = users.find(u => u.phone === phone && u.password === password);
+
+            if (user) {
+                // Сохраняем информацию о текущем пользователе
+                const currentUser = {
+                    username: user.username,
+                    phone: user.phone,
+                    carMake: user.carMake,
+                    carModel: user.carModel,
+                    carYear: user.carYear || ''
+                };
+
+                if (remember) {
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                } else {
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+
+                alert(`Добро пожаловать, ${user.username}!`);
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Неверный номер телефона или пароль');
+            }
+        });
+    </script>
+</body>
+</html>

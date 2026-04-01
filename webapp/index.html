@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brozers Garage - Детейлинг студия</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Brozers Garage</h1>
+            <nav>
+                <a href="index.html" class="active">Главная</a>
+                <a href="login.html">Вход</a>
+                <a href="register.html">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+    <div class="hero-slider" id="heroSlider">
+        <div class="slide active" style="background-image: url('images/slide1.jpg')"></div>
+        <div class="slide" style="background-image: url('images/slide2.jpg')"></div>
+        <div class="slide" style="background-image: url('images/slide3.jpg')"></div>
+    </div>
+    <h2>Детейлинг студия полного цикла</h2>
+    <p>Мойка, полировка, защита кузова, свет, автозвук — забота о вашем автомобиле</p>
+</section>
+
+            <!-- Контактная информация -->
+            <section class="contact-info">
+                <h2>Контакты и режим работы</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <h3>📞 Телефоны для записи</h3>
+                        <p>+7 (999) 123-45-67</p>
+                        <p>+7 (8172) 12-34-56</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>🕐 Режим работы</h3>
+                        <ul class="work-hours">
+                            <li>Понедельник - Пятница: <strong>09:00 - 19:00</strong></li>
+                            <li class="weekend">Суббота: ВЫХОДНОЙ</li>
+                            <li class="weekend">Воскресенье: ВЫХОДНОЙ</li>
+                        </ul>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📍 Адрес</h3>
+                        <p>г. Вологда, ул. Горка, д. 2А</p>
+                        <p class="address">Вход со стороны парковки</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Расширенные услуги -->
+            <section class="services">
+                <h2>Наши услуги и цены</h2>
+                <div class="services-grid extended">
+                    <!-- Мойка и уход -->
+                    <div class="service-card">
+                        <h3>🚗 Автомойка</h3>
+                        <p>Комплексная мойка кузова, колес, арок. Сушка, обработка резины</p>
+                        <div class="price">2 500 ₽</div>
+                        <button class="btn-service" data-service="wash">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🧼 Химчистка салона</h3>
+                        <p>Глубокая чистка салона, удаление запахов, пятен</p>
+                        <div class="price">5 500 ₽</div>
+                        <button class="btn-service" data-service="chemical">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>✨ Чистка кожи</h3>
+                        <p>Деликатная чистка и уход за кожаными поверхностями</p>
+                        <div class="price">3 500 ₽</div>
+                        <button class="btn-service" data-service="leather">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🔧 Чистка хромированных элементов</h3>
+                        <p>Восстановление блеска хромированных деталей</p>
+                        <div class="price">1 500 ₽</div>
+                        <button class="btn-service" data-service="chrome">Выбрать</button>
+                    </div>
+
+                    <!-- Полировка и защита -->
+                    <div class="service-card">
+                        <h3>🔄 Полировка авто</h3>
+                        <p>Восстановление ЛКП, удаление царапин, голограмм</p>
+                        <div class="price">8 000 ₽</div>
+                        <button class="btn-service" data-service="polish">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>💎 Керамическое покрытие</h3>
+                        <p>Защита кузова на 12 месяцев, гидрофобный эффект</p>
+                        <div class="price">15 000 ₽</div>
+                        <button class="btn-service" data-service="ceramic">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🛡️ Антигравийная пленка</h3>
+                        <p>Защита капота, бамперов от сколов и царапин</p>
+                        <div class="price">12 000 ₽</div>
+                        <button class="btn-service" data-service="film">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🏆 Комплекс "Премиум"</h3>
+                        <p>Мойка + полировка + керамика (скидка 15%)</p>
+                        <div class="price">23 000 ₽</div>
+                        <button class="btn-service" data-service="premium">Выбрать</button>
+                    </div>
+
+                    <!-- Свет и оптика -->
+                    <div class="service-card">
+                        <h3>💡 Глубокая полировка фар</h3>
+                        <p>Восстановление прозрачности, удаление царапин и желтизны</p>
+                        <div class="price">3 000 ₽</div>
+                        <button class="btn-service" data-service="headlight_polish">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>⚙️ Регулировка фар</h3>
+                        <p>Настройка светотеневой границы, углов наклона</p>
+                        <div class="price">1 000 ₽</div>
+                        <button class="btn-service" data-service="headlight_adjust">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🔧 Ремонт фар с разбором в печи</h3>
+                        <p>Разборка в специальной печи, замена элементов, герметизация</p>
+                        <div class="price">от 5 000 ₽</div>
+                        <button class="btn-service" data-service="headlight_repair">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>💨 Установка ПТФ</h3>
+                        <p>Установка противотуманных фар, подключение</p>
+                        <div class="price">4 500 ₽</div>
+                        <button class="btn-service" data-service="ptf">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🔆 Установка Bi-LED линз</h3>
+                        <p>Модернизация головного света, установка линзованной оптики</p>
+                        <div class="price">15 000 ₽</div>
+                        <button class="btn-service" data-service="biled">Выбрать</button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>💧 Устранение запотеваний фар</h3>
+                        <p>Диагностика, просушка, восстановление герметичности</p>
+                        <div class="price">2 000 ₽</div>
+                        <button class="btn-service" data-service="fog_repair">Выбрать</button>
+                    </div>
+
+                    <!-- Автозвук -->
+                    <div class="service-card">
+                        <h3>🎵 Автозвук установка</h3>
+                        <p>Установка акустики, усилителей, сабвуферов, шумоизоляция</p>
+                        <div class="price">от 10 000 ₽</div>
+                        <button class="btn-service" data-service="audiosetup">Выбрать</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Отзывы клиентов -->
+            <section class="reviews-section">
+                <h2>Отзывы наших клиентов</h2>
+                <div class="reviews-container">
+                    <button class="slider-btn slider-prev" onclick="prevSlide()">←</button>
+                    <div class="reviews-slider" id="reviewsSlider">
+                        <!-- Отзывы будут добавлены через JS -->
+                    </div>
+                    <button class="slider-btn slider-next" onclick="nextSlide()">→</button>
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brozers Garage. Детейлинг студия.</p>
+            <p>г. Вологда, ул. Горка, д. 2А | +7 (999) 123-45-67</p>
+        </div>
+    </footer>
+
+    <script>
+    // === ДАННЫЕ ОТЗЫВОВ ===
+    const reviews = [
+        {
+            name: "Алексей Смирнов",
+            car: "Kia Rio 2021",
+            rating: 5,
+            text: "Отличный сервис! Делал полировку и керамику. Машина как новая! Рекомендую!",
+            photo: "https://randomuser.me/api/portraits/men/1.jpg"
+        },
+        {
+            name: "Екатерина Волкова",
+            car: "Hyundai Solaris 2020",
+            rating: 5,
+            text: "Делала химчистку салона и чистку кожи. Ребята профессионалы, результат превзошел ожидания!",
+            photo: "https://randomuser.me/api/portraits/women/2.jpg"
+        },
+        {
+            name: "Дмитрий Петров",
+            car: "BMW X5 2019",
+            rating: 5,
+            text: "Устанавливал Bi-LED линзы. Теперь свет просто супер! Мастера знают свое дело.",
+            photo: "https://randomuser.me/api/portraits/men/3.jpg"
+        },
+        {
+            name: "Мария Иванова",
+            car: "Toyota Camry 2022",
+            rating: 5,
+            text: "Очень довольна комплексом Премиум! Машина блестит, вода скатывается. Спасибо команде!",
+            photo: "https://randomuser.me/api/portraits/women/4.jpg"
+        },
+        {
+            name: "Сергей Кузнецов",
+            car: "Volkswagen Passat 2018",
+            rating: 4,
+            text: "Устанавливал автозвук. Звук стал намного лучше. Рекомендую!",
+            photo: "https://randomuser.me/api/portraits/men/5.jpg"
+        },
+        {
+            name: "Анна Морозова",
+            car: "Kia Sportage 2023",
+            rating: 5,
+            text: "Спасибо за ремонт фары! Быстро, качественно, с гарантией. Буду обращаться еще!",
+            photo: "https://randomuser.me/api/portraits/women/6.jpg"
+        }
+    ];
+
+    // === ПЕРЕМЕННЫЕ ДЛЯ ОТЗЫВОВ ===
+    let currentReviewSlide = 0;
+    let slidesPerView = 3;
+
+    function updateSlidesPerView() {
+        if (window.innerWidth <= 768) {
+            slidesPerView = 1;
+        } else if (window.innerWidth <= 1024) {
+            slidesPerView = 2;
+        } else {
+            slidesPerView = 3;
+        }
+    }
+
+    function renderReviews() {
+        const slider = document.getElementById('reviewsSlider');
+        const dotsContainer = document.getElementById('sliderDots');
+        const totalSlides = Math.ceil(reviews.length / slidesPerView);
+
+        if (!slider) return;
+
+        slider.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        for (let i = 0; i < reviews.length; i += slidesPerView) {
+            const slide = document.createElement('div');
+            slide.className = 'reviews-slider';
+            slide.style.minWidth = '100%';
+            slide.style.display = 'flex';
+            slide.style.gap = '2rem';
+
+            const slideReviews = reviews.slice(i, i + slidesPerView);
+            slideReviews.forEach(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <img src="${review.photo}" alt="${review.name}" class="review-photo">
+                    <div class="review-rating">${stars}</div>
+                    <div class="review-name">${review.name}</div>
+                    <div class="review-car">${review.car}</div>
+                    <div class="review-text">"${review.text}"</div>
+                `;
+                slide.appendChild(card);
+            });
+
+            slider.appendChild(slide);
+        }
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.onclick = () => goToReviewSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        updateReviewDots();
+    }
+
+    function updateReviewSlider() {
+        const sliderContainer = document.getElementById('reviewsSlider');
+        const totalSlides = Math.ceil(reviews.length / slidesPerView);
+        if (currentReviewSlide >= totalSlides) {
+            currentReviewSlide = totalSlides - 1;
+        }
+        if (currentReviewSlide < 0) {
+            currentReviewSlide = 0;
+        }
+        if (sliderContainer) {
+            sliderContainer.style.transform = `translateX(-${currentReviewSlide * 100}%)`;
+        }
+        updateReviewDots();
+    }
+
+    function updateReviewDots() {
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = Math.ceil(reviews.length / slidesPerView);
+        dots.forEach((dot, index) => {
+            if (index === currentReviewSlide % totalSlides) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function nextReviewSlide() {
+        const totalSlides = Math.ceil(reviews.length / slidesPerView);
+        if (currentReviewSlide < totalSlides - 1) {
+            currentReviewSlide++;
+            updateReviewSlider();
+        }
+    }
+
+    function prevReviewSlide() {
+        if (currentReviewSlide > 0) {
+            currentReviewSlide--;
+            updateReviewSlider();
+        }
+    }
+
+    function goToReviewSlide(index) {
+        currentReviewSlide = index;
+        updateReviewSlider();
+    }
+
+    // === ФОНОВЫЙ СЛАЙДЕР ===
+    let currentBgSlide = 0;
+    const bgSlides = document.querySelectorAll('.hero-slider .slide');
+
+    if (bgSlides.length > 0) {
+        function nextBgSlide() {
+            bgSlides[currentBgSlide].classList.remove('active');
+            currentBgSlide = (currentBgSlide + 1) % bgSlides.length;
+            bgSlides[currentBgSlide].classList.add('active');
+        }
+        setInterval(nextBgSlide, 3000);
+    }
+
+    // === ОБРАБОТКА КНОПОК ВЫБОРА УСЛУГ ===
+    function isLoggedIn() {
+        const user = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+        return !!user;
+    }
+
+    const buttons = document.querySelectorAll('.btn-service');
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const serviceCard = button.closest('.service-card');
+            const serviceName = serviceCard.querySelector('h3').innerText;
+            const serviceValue = button.getAttribute('data-service');
+
+            if (isLoggedIn()) {
+                localStorage.setItem('selectedService', serviceValue);
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(`Для записи на услугу "${serviceName}" необходимо авторизоваться`);
+                window.location.href = 'login.html';
+            }
+        });
+    });
+
+    // === ИНИЦИАЛИЗАЦИЯ ===
+    window.addEventListener('load', () => {
+        updateSlidesPerView();
+        renderReviews();
+
+        // Убеждаемся, что первый слайд активен
+        if (bgSlides.length > 0) {
+            bgSlides[0].classList.add('active');
+            for (let i = 1; i < bgSlides.length; i++) {
+                bgSlides[i].classList.remove('active');
+            }
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        updateSlidesPerView();
+        renderReviews();
+    });
+</script>
+</body>
+</html>

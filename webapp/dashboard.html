@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - Brozers Garage</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Дополнительные стили для календаря и времени */
+        .booking-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .booking-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .booking-col label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .time-scroll {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .time-scroll option {
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .time-scroll option:hover {
+            background-color: #ff6b00;
+            color: white;
+        }
+
+        /* Модальное окно для отзыва */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: #ccc;
+            transition: color 0.2s;
+        }
+
+        .star.active {
+            color: #ffc107;
+        }
+
+        .review-photo-preview {
+            max-width: 100%;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+
+        .booking-card.completed {
+            border-left: 4px solid #28a745;
+        }
+
+        .btn-review {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn-review:hover {
+            background-color: #218838;
+        }
+
+        .review-badge {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #333;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Brozers Garage</h1>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="dashboard.html" class="active">Личный кабинет</a>
+                <a href="#" id="logoutBtn">Выход</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="info-box" id="userInfo">
+                <!-- Информация о пользователе подгрузится через JS -->
+            </div>
+
+            <div class="booking-form">
+                <h2>Запись на услугу</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="service">Выберите услугу *</label>
+                        <select id="service" name="service" required>
+                            <option value="">-- Выберите услугу --</option>
+                            <optgroup label="Мойка и уход">
+                                <option value="wash">Автомойка - 2 500 ₽</option>
+                                <option value="chemical">Химчистка салона - 5 500 ₽</option>
+                                <option value="leather">Чистка кожи - 3 500 ₽</option>
+                                <option value="chrome">Чистка хромированных элементов - 1 500 ₽</option>
+                            </optgroup>
+                            <optgroup label="Полировка и защита">
+                                <option value="polish">Полировка авто - 8 000 ₽</option>
+                                <option value="ceramic">Керамическое покрытие - 15 000 ₽</option>
+                                <option value="film">Антигравийная пленка - 12 000 ₽</option>
+                                <option value="premium">Комплекс "Премиум" - 23 000 ₽</option>
+                            </optgroup>
+                            <optgroup label="Свет и оптика">
+                                <option value="headlight_polish">Глубокая полировка фар - 3 000 ₽</option>
+                                <option value="headlight_adjust">Регулировка фар - 1 000 ₽</option>
+                                <option value="headlight_repair">Ремонт фар с разбором в печи - от 5 000 ₽</option>
+                                <option value="ptf">Установка ПТФ - 4 500 ₽</option>
+                                <option value="biled">Установка Bi-LED линз - 15 000 ₽</option>
+                                <option value="fog_repair">Устранение запотеваний фар - 2 000 ₽</option>
+                            </optgroup>
+                            <optgroup label="Автозвук">
+                                <option value="audiosetup">Автозвук установка - от 10 000 ₽</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="booking-row">
+                        <div class="booking-col">
+                            <label for="date">Выберите дату *</label>
+                            <input type="date" id="date" name="date" required style="font-size: 1rem; padding: 0.75rem;">
+                        </div>
+
+                        <div class="booking-col">
+                            <label for="time">Выберите время *</label>
+                            <select id="time" name="time" class="time-scroll" size="5" required>
+                                <option value="">-- Выберите время --</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Комментарий</label>
+                        <textarea id="comments" name="comments" rows="3" placeholder="Дополнительные пожелания..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Записаться</button>
+                </form>
+            </div>
+
+            <div id="myBookings">
+                <h2>Мои записи</h2>
+                <div id="bookingsList" style="margin-top: 1rem;">
+                    <!-- Список записей подгрузится через JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для отзыва -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <h3>Оставить отзыв</h3>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+            </div>
+            <div class="form-group">
+                <label for="reviewText">Ваш отзыв</label>
+                <textarea id="reviewText" rows="4" placeholder="Расскажите о качестве услуги..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="reviewPhoto">Добавить фото (необязательно)</label>
+                <input type="file" id="reviewPhoto" accept="image/*">
+                <img id="photoPreview" class="review-photo-preview" style="display: none;">
+            </div>
+            <button id="submitReview" class="btn-submit">Отправить отзыв</button>
+            <button id="closeModal" style="margin-top: 0.5rem; background: #6c757d;" class="btn-submit">Закрыть</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brozers Garage. Детейлинг студия.</p>
+        </div>
+    </footer>
+
+    <script>
+    // Проверяем авторизацию при загрузке страницы
+    let currentUser = null;
+    let currentBookingForReview = null;
+
+    function checkAuth() {
+        currentUser = JSON.parse(localStorage.getItem('currentUser') ||
+                                  sessionStorage.getItem('currentUser') || 'null');
+
+        if (!currentUser) {
+            // Если пользователь не найден, пробуем еще раз через 500 мс
+            setTimeout(() => {
+                currentUser = JSON.parse(localStorage.getItem('currentUser') ||
+                                          sessionStorage.getItem('currentUser') || 'null');
+                if (!currentUser) {
+                    alert('Пожалуйста, авторизуйтесь');
+                    window.location.href = 'login.html';
+                } else {
+                    updateUserInfo();
+                    initDemoCompletedBookings();
+                    loadBookings();
+                }
+            }, 500);
+            return false;
+        }
+
+        updateUserInfo();
+        return true;
+    }
+
+    function updateUserInfo() {
+        const carDisplay = currentUser.carMake && currentUser.carModel
+            ? `${currentUser.carMake} ${currentUser.carModel}${currentUser.carYear ? ` (${currentUser.carYear})` : ''}`
+            : 'не указан';
+
+        document.getElementById('userInfo').innerHTML = `
+            <strong>Добро пожаловать, ${currentUser.username}!</strong><br>
+            Телефон: ${currentUser.phone}<br>
+            <strong>Моя машина: ${carDisplay}</strong>
+        `;
+    }
+
+    // Маппинг услуг для отображения
+    function getServiceName(serviceId) {
+        const services = {
+            'wash': 'Автомойка - 2 500 ₽',
+            'chemical': 'Химчистка салона - 5 500 ₽',
+            'leather': 'Чистка кожи - 3 500 ₽',
+            'chrome': 'Чистка хромированных элементов - 1 500 ₽',
+            'polish': 'Полировка авто - 8 000 ₽',
+            'ceramic': 'Керамическое покрытие - 15 000 ₽',
+            'film': 'Антигравийная пленка - 12 000 ₽',
+            'premium': 'Комплекс "Премиум" - 23 000 ₽',
+            'headlight_polish': 'Глубокая полировка фар - 3 000 ₽',
+            'headlight_adjust': 'Регулировка фар - 1 000 ₽',
+            'headlight_repair': 'Ремонт фар с разбором в печи - от 5 000 ₽',
+            'ptf': 'Установка ПТФ - 4 500 ₽',
+            'biled': 'Установка Bi-LED линз - 15 000 ₽',
+            'fog_repair': 'Устранение запотеваний фар - 2 000 ₽',
+            'audiosetup': 'Автозвук установка - от 10 000 ₽'
+        };
+        return services[serviceId] || serviceId;
+    }
+
+    // Загружаем записи пользователя
+    function loadBookings() {
+        const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const userBookings = allBookings.filter(b => b.userPhone === currentUser.phone);
+        const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+
+        const bookingsList = document.getElementById('bookingsList');
+
+        if (userBookings.length === 0) {
+            bookingsList.innerHTML = '<p>У вас пока нет записей</p>';
+            return;
+        }
+
+        let html = '<div class="services-grid" style="grid-template-columns: 1fr;">';
+        userBookings.forEach((booking, index) => {
+            const hasReview = reviews.some(r => r.bookingId === booking.id);
+            const isCompleted = booking.status === 'Выполнена';
+            const completedClass = isCompleted ? 'completed' : '';
+
+            html += `
+                <div class="service-card ${completedClass}" style="text-align: left;" data-booking-id="${booking.id || index}">
+                    <h3>${getServiceName(booking.service)}</h3>
+                    <p><strong>Дата:</strong> ${booking.date}</p>
+                    <p><strong>Время:</strong> ${booking.time}</p>
+                    <p><strong>Статус:</strong> <span style="color: ${isCompleted ? '#28a745' : '#ff6b00'};">${booking.status || 'Подтверждена'}</span></p>
+            `;
+
+            if (isCompleted && !hasReview) {
+                html += `<button class="btn-review" onclick="openReviewModal('${booking.id || index}')">✍️ Оставить отзыв</button>`;
+            } else if (isCompleted && hasReview) {
+                const userReview = reviews.find(r => r.bookingId === (booking.id || index));
+                html += `<div class="review-badge">⭐ Отзыв оставлен (${userReview.rating} ★)</div>`;
+            }
+
+            if (!isCompleted) {
+                html += `<button class="btn-service" onclick="cancelBooking('${booking.id || index}')">Отменить запись</button>`;
+            }
+
+            html += `</div>`;
+        });
+        html += '</div>';
+        bookingsList.innerHTML = html;
+    }
+
+    // Открыть модальное окно для отзыва
+    function openReviewModal(bookingId) {
+        currentBookingForReview = bookingId;
+        const modal = document.getElementById('reviewModal');
+        modal.style.display = 'flex';
+        document.getElementById('reviewText').value = '';
+        document.getElementById('photoPreview').style.display = 'none';
+
+        document.querySelectorAll('.star').forEach(star => {
+            star.classList.remove('active');
+        });
+    }
+
+    // Закрыть модальное окно
+    document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('reviewModal').style.display = 'none';
+        currentBookingForReview = null;
+    });
+
+    // Обработка звездного рейтинга
+    let selectedRating = 0;
+    document.querySelectorAll('.star').forEach(star => {
+        star.addEventListener('click', () => {
+            selectedRating = parseInt(star.getAttribute('data-rating'));
+            document.querySelectorAll('.star').forEach(s => {
+                const rating = parseInt(s.getAttribute('data-rating'));
+                if (rating <= selectedRating) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        });
+    });
+
+    // Предпросмотр фото
+    document.getElementById('reviewPhoto').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const preview = document.getElementById('photoPreview');
+                preview.src = event.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Отправка отзыва
+    document.getElementById('submitReview').addEventListener('click', () => {
+        if (selectedRating === 0) {
+            alert('Пожалуйста, поставьте оценку');
+            return;
+        }
+
+        const reviewText = document.getElementById('reviewText').value;
+        if (!reviewText.trim()) {
+            alert('Пожалуйста, напишите отзыв');
+            return;
+        }
+
+        const photoFile = document.getElementById('reviewPhoto').files[0];
+        let photoData = null;
+
+        const saveReview = (photoBase64 = null) => {
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const booking = allBookings.find(b => (b.id || allBookings.indexOf(b)) == currentBookingForReview);
+
+            const newReview = {
+                id: Date.now(),
+                bookingId: currentBookingForReview,
+                userPhone: currentUser.phone,
+                userName: currentUser.username,
+                userCar: `${currentUser.carMake} ${currentUser.carModel}`,
+                service: booking?.service || '',
+                rating: selectedRating,
+                text: reviewText,
+                photo: photoBase64,
+                createdAt: new Date().toISOString()
+            };
+
+            reviews.push(newReview);
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+
+            alert('Спасибо за отзыв!');
+            document.getElementById('reviewModal').style.display = 'none';
+            loadBookings();
+            selectedRating = 0;
+        };
+
+        if (photoFile) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                saveReview(event.target.result);
+            };
+            reader.readAsDataURL(photoFile);
+        } else {
+            saveReview();
+        }
+    });
+
+    function cancelBooking(bookingId) {
+        if (confirm('Вы уверены, что хотите отменить запись?')) {
+            const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const actualIndex = allBookings.findIndex(b => (b.id || allBookings.indexOf(b)) == bookingId);
+
+            if (actualIndex !== -1) {
+                allBookings.splice(actualIndex, 1);
+                localStorage.setItem('bookings', JSON.stringify(allBookings));
+                alert('Запись отменена');
+                loadBookings();
+            }
+        }
+    }
+
+    // Обработка формы записи
+    const bookingForm = document.getElementById('bookingForm');
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
+
+    bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const service = document.getElementById('service').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+        const comments = document.getElementById('comments').value;
+
+        if (!service || !date || !time) {
+            alert('Пожалуйста, заполните все обязательные поля');
+            return;
+        }
+
+        const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const isSlotTaken = allBookings.some(b => b.date === date && b.time === time);
+
+        if (isSlotTaken) {
+            alert('Извините, это время уже занято. Пожалуйста, выберите другое время.');
+            return;
+        }
+
+        const newBooking = {
+            id: Date.now(),
+            userPhone: currentUser.phone,
+            userName: currentUser.username,
+            userCar: `${currentUser.carMake} ${currentUser.carModel}`,
+            service: service,
+            date: date,
+            time: time,
+            comments: comments,
+            status: 'Подтверждена',
+            createdAt: new Date().toISOString()
+        };
+
+        allBookings.push(newBooking);
+        localStorage.setItem('bookings', JSON.stringify(allBookings));
+
+        alert('Запись успешно создана!');
+        bookingForm.reset();
+        loadBookings();
+    });
+
+    // Выход из системы
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        sessionStorage.removeItem('currentUser');
+        alert('Вы вышли из системы');
+        window.location.href = 'index.html';
+    });
+
+    function initDemoCompletedBookings() {
+        const allBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const hasCompleted = allBookings.some(b => b.status === 'Выполнена');
+
+        if (!hasCompleted && allBookings.length > 0) {
+            allBookings[0].status = 'Выполнена';
+            localStorage.setItem('bookings', JSON.stringify(allBookings));
+        }
+    }
+
+    // Инициализация страницы
+    if (checkAuth()) {
+        initDemoCompletedBookings();
+        loadBookings();
+    }
+
+    // Обработка выбранной услуги с главной страницы
+    const selectedService = localStorage.getItem('selectedService');
+    if (selectedService) {
+        const serviceSelect = document.getElementById('service');
+        if (serviceSelect) {
+            serviceSelect.value = selectedService;
+            localStorage.removeItem('selectedService');
+        }
+    }
+</script>
+</body>
+</html>

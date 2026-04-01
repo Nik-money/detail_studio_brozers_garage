@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - Brozers Garage</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Brozers Garage</h1>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="login.html">Вход</a>
+                <a href="register.html" class="active">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <h2>Регистрация</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="username">Имя пользователя *</label>
+                        <input type="text" id="username" name="username" required minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Номер телефона *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="8 (---) --- -- --">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="car_make">Марка автомобиля *</label>
+                        <select id="car_make" name="car_make" class="car-make-select" required>
+                            <option value="">-- Выберите марку --</option>
+                            <option value="Audi">Audi</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Chery">Chery</option>
+                            <option value="Chevrolet">Chevrolet</option>
+                            <option value="Chrysler">Chrysler</option>
+                            <option value="Citroen">Citroen</option>
+                            <option value="Daewoo">Daewoo</option>
+                            <option value="Fiat">Fiat</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Geely">Geely</option>
+                            <option value="Haval">Haval</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Infiniti">Infiniti</option>
+                            <option value="Jaguar">Jaguar</option>
+                            <option value="Jeep">Jeep</option>
+                            <option value="Kia">Kia</option>
+                            <option value="Lada">Lada (ВАЗ)</option>
+                            <option value="Land Rover">Land Rover</option>
+                            <option value="Lexus">Lexus</option>
+                            <option value="Mazda">Mazda</option>
+                            <option value="Mercedes-Benz">Mercedes-Benz</option>
+                            <option value="Mitsubishi">Mitsubishi</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="Opel">Opel</option>
+                            <option value="Peugeot">Peugeot</option>
+                            <option value="Porsche">Porsche</option>
+                            <option value="Renault">Renault</option>
+                            <option value="Skoda">Skoda</option>
+                            <option value="Subaru">Subaru</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="Tesla">Tesla</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Volkswagen">Volkswagen</option>
+                            <option value="Volvo">Volvo</option>
+                            <option value="Другая">Другая</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="car_model">Модель автомобиля *</label>
+                        <select id="car_model" name="car_model" class="car-make-select" required disabled>
+                            <option value="">-- Сначала выберите марку --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="car_year">Год выпуска *</label>
+                        <select id="car_year" name="car_year" class="car-make-select" required>
+                            <option value="">-- Выберите год --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль *</label>
+                        <input type="password" id="password" name="password" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Подтверждение пароля *</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="agreement" required>
+                            Я согласен с условиями обработки персональных данных
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Brozers Garage. Детейлинг студия.</p>
+        </div>
+    </footer>
+
+    <script>
+        // База данных моделей по маркам
+        const modelsByMake = {
+            'Audi': ['A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'Q3', 'Q5', 'Q7', 'Q8', 'TT', 'RS3', 'RS5', 'RS6', 'RS7', 'e-tron'],
+            'BMW': ['1 series', '2 series', '3 series', '4 series', '5 series', '6 series', '7 series', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7', 'Z4', 'M3', 'M4', 'M5', 'M8', 'i3', 'i4', 'i7', 'iX'],
+            'Chery': ['Tiggo 2', 'Tiggo 4', 'Tiggo 7', 'Tiggo 8', 'Arrizo 5', 'Arrizo 6', 'Arrizo 7', 'Exeed LX', 'Exeed TXL', 'Exeed VX'],
+            'Chevrolet': ['Spark', 'Aveo', 'Cruze', 'Malibu', 'Camaro', 'Corvette', 'Trax', 'Equinox', 'Traverse', 'Tahoe', 'Suburban', 'Niva'],
+            'Chrysler': ['300C', 'Sebring', 'PT Cruiser', 'Pacifica', 'Voyager', 'Grand Voyager'],
+            'Citroen': ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'Berlingo', 'Jumpy', 'Jumper', 'SpaceTourer'],
+            'Daewoo': ['Matiz', 'Lanos', 'Nexia', 'Leganza', 'Nubira', 'Espero', 'Gentra'],
+            'Fiat': ['500', 'Panda', 'Punto', 'Bravo', 'Doblo', 'Ducato', 'Freemont', 'Qubo'],
+            'Ford': ['Fiesta', 'Focus', 'Mondeo', 'Fusion', 'Kuga', 'EcoSport', 'Explorer', 'Mustang', 'Ranger', 'Transit', 'S-Max', 'Galaxy'],
+            'Geely': ['Atlas', 'Coolray', 'Tugella', 'Monjaro', 'Emgrand X7', 'Emgrand 7', 'GS', 'Okavango'],
+            'Haval': ['Jolion', 'F7', 'F7x', 'H9', 'Dargo', 'M6', 'H5', 'H2'],
+            'Honda': ['Civic', 'Accord', 'CR-V', 'Pilot', 'HR-V', 'Jazz', 'Fit', 'Odyssey', 'Prelude', 'NSX', 'S2000'],
+            'Hyundai': ['Solaris', 'Elantra', 'Sonata', 'i30', 'i40', 'Creta', 'Tucson', 'Santa Fe', 'Palisade', 'Grandeur', 'Genesis G70', 'Genesis G80'],
+            'Infiniti': ['G35', 'G37', 'Q50', 'Q60', 'Q70', 'QX50', 'QX60', 'QX70', 'QX80', 'FX35', 'FX37', 'EX35'],
+            'Jaguar': ['XE', 'XF', 'XJ', 'F-Type', 'E-Pace', 'F-Pace', 'I-Pace', 'S-Type', 'X-Type'],
+            'Jeep': ['Wrangler', 'Grand Cherokee', 'Cherokee', 'Compass', 'Renegade', 'Gladiator', 'Patriot', 'Commander'],
+            'Kia': ['Rio', 'K3', 'K5', 'K7', 'K9', 'Sportage', 'Sorento', 'Mohave', 'Ceed', 'Picanto', 'Stinger', 'Seltos', 'Telluride'],
+            'Lada': ['Granta', 'Vesta', 'Largus', 'XRAY', 'Niva', 'Niva Travel', 'Kalina', 'Priora', '2107', '2114', '2121'],
+            'Land Rover': ['Range Rover', 'Range Rover Sport', 'Range Rover Velar', 'Range Rover Evoque', 'Discovery', 'Discovery Sport', 'Defender', 'Freelander'],
+            'Lexus': ['IS', 'ES', 'GS', 'LS', 'RC', 'LC', 'UX', 'NX', 'RX', 'GX', 'LX', 'CT', 'LFA'],
+            'Mazda': ['2', '3', '6', 'CX-3', 'CX-5', 'CX-7', 'CX-9', 'CX-30', 'MX-5', 'RX-8'],
+            'Mercedes-Benz': ['A-Class', 'B-Class', 'C-Class', 'E-Class', 'S-Class', 'CLA', 'CLS', 'GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'G-Class', 'V-Class', 'AMG GT', 'EQS', 'EQC'],
+            'Mitsubishi': ['Lancer', 'Outlander', 'Pajero', 'ASX', 'Eclipse Cross', 'Galant', 'Mirage', 'Delica', 'Pajero Sport'],
+            'Nissan': ['Almera', 'Juke', 'Qashqai', 'X-Trail', 'Murano', 'Pathfinder', 'Patrol', 'Terrano', 'Navara', 'GT-R', '370Z', 'Leaf', 'Note'],
+            'Opel': ['Astra', 'Corsa', 'Insignia', 'Mokka', 'Zafira', 'Antara', 'Vectra', 'Meriva', 'Grandland X'],
+            'Peugeot': ['208', '308', '408', '508', '2008', '3008', '5008', 'Partner', 'Boxer', 'Traveller', 'RCZ'],
+            'Porsche': ['911', '718 Boxster', '718 Cayman', 'Panamera', 'Cayenne', 'Macan', 'Taycan'],
+            'Renault': ['Logan', 'Sandero', 'Duster', 'Kaptur', 'Arkana', 'Megane', 'Fluence', 'Latitude', 'Koleos', 'Kangoo', 'Master', 'Trafic'],
+            'Skoda': ['Octavia', 'Rapid', 'Fabia', 'Superb', 'Kodiaq', 'Karoq', 'Kamiq', 'Enyaq', 'Scala'],
+            'Subaru': ['Impreza', 'Legacy', 'Outback', 'Forester', 'XV', 'Crosstrek', 'WRX', 'BRZ', 'Tribeca'],
+            'Suzuki': ['Swift', 'SX4', 'Vitara', 'Grand Vitara', 'Jimny', 'Celerio', 'Ignis', 'Baleno'],
+            'Tesla': ['Model S', 'Model 3', 'Model X', 'Model Y', 'Cybertruck', 'Roadster'],
+            'Toyota': ['Camry', 'Corolla', 'Prius', 'RAV4', 'Highlander', 'Land Cruiser 200', 'Land Cruiser Prado', 'Hilux', 'Fortuner', 'Supra', 'GR86', 'C-HR', 'Avensis'],
+            'Volkswagen': ['Polo', 'Jetta', 'Passat', 'Golf', 'Tiguan', 'Touareg', 'Taos', 'Teramont', 'ID.4', 'ID.6', 'Arteon', 'Scirocco'],
+            'Volvo': ['S60', 'S90', 'V40', 'V60', 'V90', 'XC40', 'XC60', 'XC90', 'C30', 'C70']
+        };
+
+        // Генерация годов (от 1990 до 2025)
+        const yearSelect = document.getElementById('car_year');
+        const currentYear = new Date().getFullYear();
+        for (let year = currentYear; year >= 1990; year--) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            yearSelect.appendChild(option);
+        }
+
+        // Автоформат номера телефона
+        const phoneInput = document.getElementById('phone');
+
+        phoneInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+
+            // Если поле пустое или начинается не с 8, добавляем 8
+            if (value.length === 0) {
+                value = '8';
+            } else if (value[0] !== '8') {
+                value = '8' + value;
+            }
+
+            // Форматирование
+            if (value.length > 0) {
+                if (value.length <= 1) {
+                    value = value;
+                } else if (value.length <= 4) {
+                    value = `${value.slice(0, 1)} (${value.slice(1)}`;
+                } else if (value.length <= 7) {
+                    value = `${value.slice(0, 1)} (${value.slice(1, 4)}) ${value.slice(4)}`;
+                } else if (value.length <= 9) {
+                    value = `${value.slice(0, 1)} (${value.slice(1, 4)}) ${value.slice(4, 7)}-${value.slice(7)}`;
+                } else {
+                    value = `${value.slice(0, 1)} (${value.slice(1, 4)}) ${value.slice(4, 7)}-${value.slice(7, 9)}-${value.slice(9, 11)}`;
+                }
+            }
+
+            e.target.value = value;
+        });
+
+        // Зависимые списки марок и моделей
+        const makeSelect = document.getElementById('car_make');
+        const modelSelect = document.getElementById('car_model');
+
+        makeSelect.addEventListener('change', () => {
+            const selectedMake = makeSelect.value;
+            modelSelect.innerHTML = '<option value="">-- Выберите модель --</option>';
+
+            if (selectedMake && modelsByMake[selectedMake]) {
+                modelSelect.disabled = false;
+                modelsByMake[selectedMake].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model;
+                    option.textContent = model;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                modelSelect.disabled = true;
+            }
+        });
+
+        // Обработка регистрации
+        const registerForm = document.getElementById('registerForm');
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const phone = document.getElementById('phone').value;
+            const carMake = document.getElementById('car_make').value;
+            const carModel = document.getElementById('car_model').value;
+            const carYear = document.getElementById('car_year').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+
+            // Валидация телефона
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length !== 11) {
+                alert('Пожалуйста, введите корректный номер телефона (11 цифр)');
+                return;
+            }
+
+            // Валидация пароля
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Пароль должен содержать минимум 6 символов');
+                return;
+            }
+
+            if (!carMake || !carModel || !carYear) {
+                alert('Пожалуйста, укажите марку, модель и год выпуска автомобиля');
+                return;
+            }
+
+            // Сохраняем пользователя в localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            // Проверяем, не существует ли уже такой телефон
+            if (users.some(u => u.phone === phone)) {
+                alert('Пользователь с таким номером телефона уже зарегистрирован');
+                return;
+            }
+
+            // Добавляем нового пользователя
+            const newUser = {
+                username: username,
+                phone: phone,
+                carMake: carMake,
+                carModel: carModel,
+                carYear: carYear,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Автоматически авторизуем пользователя
+            const currentUser = {
+                username: username,
+                phone: phone,
+                carMake: carMake,
+                carModel: carModel,
+                carYear: carYear
+            };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            alert('Регистрация успешна!');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
